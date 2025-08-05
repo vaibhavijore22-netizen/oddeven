@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odd/EvAen & Factorial Calculator</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 50px;
+    }
+    input[type="number"], 
+    
+    
+button {
+        padding: 10px;
+        margin: 10px;
+        font-size: 16px;
+    }
+</style>
+</head>
+<body>
+
+<h2>Odd/Even & Factorial Calculator</h2>
+<input type="number" id="numberInput" placeholder="Enter a number">
+<button onclick="checkOddEven()">Check Odd/Even</button>
+<button onclick="calculateFactorial()">Calculate Factorial</button>
+<p id="result"></p>
+<script>
+    // Function to check if a number is even or odd
+    function checkEvenOrOdd(number) {
+        if (number % 2 === 0) {
+            return `${number} is even.`;
+        } else {
+            return `${number} is od.`;
+        }
+    }
+    // Function to calculate the factorial of a number
+    function calculateFactorial() {
+        let number = document.getElementById('numberInput').value;
+        number = parseInt(number); // Convert input value to integer
+        if (isNaN(number)) {
+            document.getElementById('result').innerText = "Please enter a valid number.";
+            return;
+        }
+        if (number < 0) {
+            document.getElementById('result').innerText = "Factorial is not defined for negative numbers.";
+            return;
+        }       
+        let factorial = 1;
+        for (let i = 2; i <= number; i++) {
+            factorial *= i;
+        }       
+        document.getElementById('result').innerText = `Factorial of ${number} is ${factorial}.`;
+    }
+    // Function to handle the check odd/even button click
+    function checkOddEven() {
+        let number = document.getElementById('numberInput').value;
+        number = parseInt(number); // Convert input value to integer
+        if (isNaN(number)) {
+            document.getElementById('result').innerText = "Please enter a valid number.";
+            return;
+        }
+        document.getElementById('result').innerText = checkEvenOrOdd(number);
+    }
+</script>
+</body>
+</html>
+
